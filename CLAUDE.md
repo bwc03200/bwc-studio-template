@@ -63,6 +63,28 @@ MIT, Jesse Vincent) :**
   `CLAUDE_PLUGIN_ROOT` absente). Les 15 skills restent utilisables normalement
   via l'outil Skill, avec ou sans ce hook.
 
+**Skills vidéo/son `lemo-opuscar`, `earshot`, `real-sound` (montage vidéo) :**
+- `.claude/skills/lemo-opuscar/` (github.com/lemomo-ai/lemo-opuscar) — fait un
+  film/clip/promo entièrement en code, dans un style de la bibliothèque
+  (aquarelle, ukiyo-e, satellite briefing, etc.). Au premier usage, le skill
+  clone lui-même la bibliothèque complète (~250 Mo) dans `~/lemo-opuscar` via
+  `scripts/setup.sh` — rien à installer à l'avance, mais prévoir Node, ffmpeg
+  et Python sur la machine. **Licence mixte** : le code est MIT, mais les
+  guides/`.md` (dont le skill lui-même) sont en **CC BY-NC 4.0** — usage
+  commercial du contenu des guides tel quel interdit sans licence payante
+  (contact LemoLab). Point important : la licence accorde explicitement la
+  permission de lire/suivre/adapter ces guides **pour produire tes propres
+  films, y compris commerciaux** (promos BWC Studio incluses) — seule la
+  revente/redistribution des guides eux-mêmes est restreinte. Les films que
+  tu produis avec sont à toi, sans mention obligatoire.
+- `.claude/skills/earshot/` et `.claude/skills/real-sound/`
+  (github.com/Leonxlnx/earshot, MIT) — banque de 250+ effets sonores générés
+  à la demande (UI, foley, ambiances, impacts) + sourcing de son réel
+  licencié pour l'habillage sonore de films générés en code. Nécessite
+  Python 3.10+ et `pip install "earshot @ git+https://github.com/Leonxlnx/earshot"`
+  pour que le moteur fonctionne réellement — le skill seul ne suffit pas
+  sans cette installation.
+
 ---
 
 ## Session Start Protocol ⚡
