@@ -102,6 +102,41 @@ MIT, Jesse Vincent) :**
 - Lecture seule vis-à-vis du code audité : ne modifie aucune feature
   (cohérent avec NO FEATURE DECONSTRUCTION) ; les correctifs restent à valider.
 
+**Skills `ponytail` (depuis DietrichGebert/ponytail, MIT) :**
+- `.claude/skills/ponytail*` (6 skills : `ponytail`, `-review`, `-audit`, `-debt`, `-gain`, `-help`) —
+  mode « dev senior paresseux » : le moins de code neuf possible, réutiliser l'existant.
+  Invoquer via `/ponytail`, `/ponytail-review` avant merge, `/ponytail-audit`.
+- Copiés **sans les hooks** du plugin (activation permanente, bandeau de stats) : ils
+  s'exécutent à chaque prompt, donc non câblés ici. Pour l'activation permanente, dans ton
+  Claude Code : `/plugin marketplace add DietrichGebert/ponytail` puis
+  `/plugin install ponytail@ponytail`.
+- Gains annoncés par le dépôt (−45 à −54 % de code) non confirmés tels quels par un test
+  indépendant (JetBrains : −15 % de code, −10 % de coût) : à prendre comme ordre de grandeur bas.
+
+**Skill `unslop` (depuis heydamir/unslop, Damir Sokolovsky — CC BY 4.0) :**
+- `.claude/skills/unslop/` — audite une UI « vibecodée » et la redessine en 9 passes.
+  Scripts locaux uniquement (Playwright, ffmpeg, serveur 127.0.0.1), lus : pas d'appel externe.
+- **Attribution obligatoire** (CC BY 4.0) : crédit Damir Sokolovsky (@heydamir) + lien
+  https://github.com/heydamir/unslop dans toute copie ou adaptation. `LICENSE` conservé dans le dossier.
+- ⚠️ **Redessine l'interface** : réservé aux NOUVEAUX projets issus du template. Sur une app
+  live (VIGLA...), jamais sans clause « DO NOT MODIFY » (NO FEATURE DECONSTRUCTION).
+- Génération d'images via outil tiers = payante : à valider avant chaque usage.
+
+**Skill `claude-code-setup` (Anthropic, Apache-2.0) :**
+- `.claude/skills/claude-automation-recommender/` — analyse le code et recommande hooks,
+  subagents, skills, MCP. **Lecture seule** : ne crée ni ne modifie aucun fichier.
+  Utile au démarrage d'un nouveau projet issu du template. Plugin officiel équivalent :
+  `/plugin install claude-code-setup@claude-plugins-official`.
+
+**Plugin `egm` — Elephant-Goldfish Model (Google, Apache-2.0) — NON copié, à installer côté client :**
+- Plugin de spec/revue : un agent rédige la spec avant le code, des sous-agents sans contexte
+  la critiquent (skills `egm-draft`, `egm-review`, `egm-review-loop`...). Ne fonctionne
+  qu'en plugin complet (agents + skills liés) : copier `skills/` seul le casse.
+- Dans ton Claude Code (pas faisable depuis une session distante) :
+  `/plugin marketplace add google/elephant-goldfish-model` puis `/plugin install egm@egm`.
+- Coûteux en tokens (revues par sous-agents) : à réserver aux grosses fonctionnalités, avant de coder.
+- Non retenu : Agent-Reach (installation par script distant exécuté par l'agent).
+
 ---
 
 ## Session Start Protocol ⚡
@@ -134,5 +169,5 @@ MIT, Jesse Vincent) :**
 
 ---
 
-**Last Updated**: 2026-11-25
+**Last Updated**: 2026-12-02
 **Optimized with**: [Claude Token Optimizer](https://github.com/nadimtuhin/claude-token-optimizer)
