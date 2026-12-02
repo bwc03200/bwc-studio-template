@@ -85,6 +85,23 @@ MIT, Jesse Vincent) :**
   pour que le moteur fonctionne réellement — le skill seul ne suffit pas
   sans cette installation.
 
+**Skill `security-audit` (depuis cloudflare/security-audit-skill — github.com/cloudflare/security-audit-skill, MIT, Cloudflare) :**
+- `.claude/skills/security-audit/` — audit de sécurité source-first en 6 phases
+  (recon, chasse aux vulnérabilités par sous-agents, vérification indépendante,
+  rapport `findings.json` validé). Fichiers compagnons par type de cible
+  (web/auth, cloud, supply chain, IA/LLM, client-side...). Deux validateurs JS
+  sans dépendance (`validate-findings.cjs`, `validate-coverage-ledger.cjs`,
+  Node.js requis) — lus : pas de réseau ni d'exécution externe.
+- Mode **guidance** par défaut (questions/revues ciblées, aucun fichier créé) ;
+  le mode **audit complet** ne démarre que sur demande explicite ("fais un audit
+  de sécurité", "/security-audit"). Rapports écrits hors du repo, par défaut dans
+  `~/security-audit-skill/<repo>/run-<N>`.
+- Coûteux en tokens (sous-agents en parallèle) : à lancer avant une mise en prod
+  (VIGLA, Conversa...) plutôt qu'à chaque session. Le code cible n'est exécuté
+  que dans un sandbox OS sans réseau — sinon la skill ne l'exécute pas.
+- Lecture seule vis-à-vis du code audité : ne modifie aucune feature
+  (cohérent avec NO FEATURE DECONSTRUCTION) ; les correctifs restent à valider.
+
 ---
 
 ## Session Start Protocol ⚡
